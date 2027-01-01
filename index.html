@@ -374,6 +374,23 @@ html:not(.ready) .wd>span{animation-play-state:paused}
 </style>
 </head>
 <body>
+
+ <div id="g_id_onload"
+     data-client_id="ТВОЙ_CLIENT_ID.apps.googleusercontent.com"
+     data-callback="handleCredentialResponse"
+     data-auto_prompt="false">
+</div>
+
+<div class="g_id_signin"
+     data-type="standard"
+     data-theme="filled_black"
+     data-text="signin_with"
+     data-shape="rectangular"
+     data-size="large">
+</div>
+
+<div id="user-info" style="margin-top: 16px; color: #fff; font-family: sans-serif;"></div>
+ 
 <div id="ld"><div class="lt"></div><div class="lb"></div><div class="lc"><svg class="lm" viewBox="0 0 32 32"><rect pathLength="100" x=".6" y=".6" width="30.8" height="30.8" rx="9"/><path pathLength="100" d="M9 23V9l14 14V9"/></svg><div class="lw"><span style="--i:0">N</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">h</span><span style="--i:5">b</span><span style="--i:6">e</span><span style="--i:7">a</span><span style="--i:8">m</span></div></div><div class="ls2">Loading workspace</div><div class="ln"><b id="lnum">0</b><span>%</span></div><i class="lp"></i></div>
 <div id="bar"></div><div id="cur"></div><div class="modal" id="co"></div>
 <header class="top" id="top"><a class="logo" href="index.html"><svg class="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 23V9l14 14V9" stroke="var(--bg)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Northbeam</span></a><nav class="nav" id="nav"></nav><div class="tools"><button class="ico" id="sbtn" title="Search (Ctrl+K)">⌕ <span>Search</span> <kbd>Ctrl K</kbd></button><button class="ico" id="tbtn" title="Theme">◐</button><button class="ico" id="gbtn" title="Settings">⚙</button><span class="au" id="au"></span><button class="ico burger" id="bbtn">☰</button></div><div class="mega" id="mega"></div></header>
@@ -931,5 +948,33 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-lang]");
  requestAnimationFrame(f);setTimeout(end,dur+1500)})();
 
 </script>
+
+<script>
+  function parseJwt(token) {
+    const base64Url = token.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split('')
+        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+        .join('')
+    );
+    return JSON.parse(jsonPayload);
+  }
+
+  function handleCredentialResponse(response) {
+    const user = parseJwt(response.credential);
+    console.log('Пользователь вошёл:', user);
+
+    // Сохраняем в localStorage, чтобы не слетало при обновлении страницы
+    localStorage.setItem('nb_user', JSON.stringify(user));
+
+    document.getElementById('user-info').innerHTML = `
+      <img src="${user.picture}" alt="Avatar" style="width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:10px;">
+      <span><strong>${user.name}</strong> (${user.email})</span>
+    `;
+  }
+</script>
+ 
 </body>
 </html>
