@@ -975,6 +975,30 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-lang]");
     `;
   }
 </script>
+
+
+function handleCredentialResponse(response) {
+    const user = parseJwt(response.credential);
+    console.log('Пользователь вошёл:', user);
+
+    localStorage.setItem('nb_user', JSON.stringify(user));
+
+    document.getElementById('user-info').innerHTML = `
+      <img src="${user.picture}" alt="Avatar" style="width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:10px;">
+      <span><strong>${user.name}</strong> (${user.email})</span>
+    `;
+  }
+
+  const savedUser = localStorage.getItem('nb_user');
+  if (savedUser) {
+    const user = JSON.parse(savedUser);
+    document.getElementById('user-info').innerHTML = `
+      <img src="${user.picture}" alt="Avatar" style="width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:10px;">
+      <span><strong>${user.name}</strong> (${user.email})</span>
+    `;
+  }
+</script>
+</body>
  
 </body>
 </html>
