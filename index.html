@@ -261,7 +261,7 @@ html:not(.ready) .wd>span{animation-play-state:paused}
 @keyframes fi{from{opacity:0;transform:translateY(12px)}}
 .rw{display:grid;gap:10px}.r{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;transition:.3s var(--ease);animation:fi .6s var(--ease) both}.r:hover{transform:translateX(6px);border-color:var(--mut)}
 .r small{display:block;color:var(--mut)}.r em{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mut)}
-.av2{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#222);color:var(--acon);display:grid;place-items:center;font-weight:700}
+.av2{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#222);color:var(--acon);display:grid;place-items:center;font-weight:700;object-fit:cover}
 .tg2{width:40px;height:22px;border-radius:99px;background:var(--bg3);position:relative;transition:.3s}.tg2::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg);transition:.3s}.tg2.on{background:var(--ac)}.tg2.on::after{left:21px}
 .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.t{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:4px;transition:.35s var(--ease)}.t:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:var(--sh)}
 .t span{width:40px;height:40px;border-radius:12px;background:var(--inv);color:var(--invf);display:grid;place-items:center;font-weight:800;margin-bottom:8px}.t small{color:var(--mut)}
@@ -370,27 +370,16 @@ html:not(.ready) .wd>span{animation-play-state:paused}
 .tot2{display:flex;justify-content:space-between;opacity:.85;font-size:15px;margin-top:auto}.tot2+.tot{margin-top:0}
 @media(max-width:960px){.pop{grid-template-columns:1fr 1fr}.tkt{grid-template-columns:1fr}.tkl{border-right:0;border-bottom:2px dashed color-mix(in srgb,var(--invf) 30%,transparent)}.tkl::before,.tkl::after{display:none}}
 @media(max-width:560px){.pop{grid-template-columns:1fr}}
-
 </style>
 </head>
 <body>
 
- <div id="g_id_onload"
-     data-client_id="ТВОЙ_CLIENT_ID.apps.googleusercontent.com"
+<div id="g_id_onload"
+     data-client_id="YOUR_CLIENT_ID.apps.googleusercontent.com"
      data-callback="handleCredentialResponse"
      data-auto_prompt="false">
 </div>
 
-<div class="g_id_signin"
-     data-type="standard"
-     data-theme="filled_black"
-     data-text="signin_with"
-     data-shape="rectangular"
-     data-size="large">
-</div>
-
-<div id="user-info" style="margin-top: 16px; color: #fff; font-family: sans-serif;"></div>
- 
 <div id="ld"><div class="lt"></div><div class="lb"></div><div class="lc"><svg class="lm" viewBox="0 0 32 32"><rect pathLength="100" x=".6" y=".6" width="30.8" height="30.8" rx="9"/><path pathLength="100" d="M9 23V9l14 14V9"/></svg><div class="lw"><span style="--i:0">N</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">h</span><span style="--i:5">b</span><span style="--i:6">e</span><span style="--i:7">a</span><span style="--i:8">m</span></div></div><div class="ls2">Loading workspace</div><div class="ln"><b id="lnum">0</b><span>%</span></div><i class="lp"></i></div>
 <div id="bar"></div><div id="cur"></div><div class="modal" id="co"></div>
 <header class="top" id="top"><a class="logo" href="index.html"><svg class="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 23V9l14 14V9" stroke="var(--bg)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Northbeam</span></a><nav class="nav" id="nav"></nav><div class="tools"><button class="ico" id="sbtn" title="Search (Ctrl+K)">⌕ <span>Search</span> <kbd>Ctrl K</kbd></button><button class="ico" id="tbtn" title="Theme">◐</button><button class="ico" id="gbtn" title="Settings">⚙</button><span class="au" id="au"></span><button class="ico burger" id="bbtn">☰</button></div><div class="mega" id="mega"></div></header>
@@ -405,6 +394,7 @@ html:not(.ready) .wd>span{animation-play-state:paused}
 <button class="btn ghost" id="reset" style="justify-content:center;margin-top:12px">Reset</button></aside>
 <script>
 window.PAGE=0;
+window.GOOGLE_CLIENT_ID="YOUR_CLIENT_ID.apps.googleusercontent.com";
 const SL=["index.html", "dashboards.html", "workspaces.html", "projects.html", "tasks.html", "reports.html", "metrics.html", "funnels.html", "cohorts.html", "forecasts.html", "workflows.html", "triggers.html", "templates.html", "schedules.html", "bots.html", "catalog.html", "api.html", "webhooks.html", "sdk.html", "marketplace.html", "sso.html", "permissions.html", "audit.html", "encryption.html", "compliance.html", "members.html", "collaboration.html", "comments.html", "notifications.html", "calendar.html", "docs.html", "blog.html", "customers.html", "academy.html", "community.html", "pricing.html", "about.html", "support.html", "status.html", "contact.html"];const TAR=SL[35],DEMO=SL[1];const ICON=["<path d=\"M13 2 3 14h9l-1 8 10-12h-9l1-8z\"/>", "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><path d=\"M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8\"/>", "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>", "<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><path d=\"M12 18h.01\"/>", "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8\"/>", "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3\"/>", "<path d=\"M21 12a9 9 0 1 1-3-6.7M21 3v6h-6\"/>", "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"m4.9 4.9 4.2 4.2m5.8 5.8 4.2 4.2m0-14.2-4.2 4.2m-5.8 5.8-4.2 4.2\"/>"];const LOGO="<svg class=\"mk\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"9\" fill=\"currentColor\"/><path d=\"M9 23V9l14 14V9\" stroke=\"var(--bg)\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Northbeam</span>";
 const G=[["Platform", ["Overview", "Dashboards", "Workspaces", "Projects", "Tasks"]], ["Analytics", ["Reports", "Metrics", "Funnels", "Cohorts", "Forecasts"]], ["Automation", ["Workflows", "Triggers", "Templates", "Schedules", "Bots"]], ["Integrations", ["Catalog", "API", "Webhooks", "SDK", "Marketplace"]], ["Security", ["SSO", "Permissions", "Audit", "Encryption", "Compliance"]], ["Team", ["Members", "Collaboration", "Comments", "Notifications", "Calendar"]], ["Resources", ["Docs", "Blog", "Customers", "Academy", "Community"]], ["Company", ["Pricing", "About", "Support", "Status", "Contact"]]];
 const P=[];G.forEach((g,gi)=>g[1].forEach((n,i)=>P.push({id:`${gi+1}-${i+1}`,g:g[0],gi,n,f:SL[P.length]})));
@@ -504,7 +494,7 @@ Reports:["Scheduled delivery|Reports land in inboxes","Custom filters|Slice data
 Workflows:["Visual builder|Drag steps onto a canvas","Branching logic|Handle every case","Run history|Debug with full traces"],Triggers:["Event driven|React to anything instantly","Conditions|Fire only when it matters","One-click toggles|Turn rules on or off"],Templates:["Proven starting points|Built from real team playbooks","Customizable|Make every template yours","Share across teams|One standard, many projects"],Schedules:["Cron or friendly|Write it however you like","Time zones|Runs when your team is awake","Safe retries|Failures recover on their own"],Bots:["Natural language|Ask in plain words","Runs in your tools|Slack, email and web","Always on|Handles work around the clock"],
 Catalog:["300+ connectors|Popular tools, ready to go","Two-way sync|Data flows both directions","Setup in minutes|No engineers required"],Webhooks:["Signed payloads|Verify every request","Automatic retries|Never miss an event","Delivery logs|Inspect every call"],SDK:["Typed clients|Autocomplete and safety","Idiomatic code|Feels native in each language","Open source|Read it, fork it, improve it"],Marketplace:["Community extensions|Built by people like you","Vetted and rated|Reviews you can trust","Publish your own|Share with every team"],
 Permissions:["Role based|Owner, admin, editor, viewer","Object level|Lock down a single doc","Custom roles|Fit your org chart"],Audit:["Every action logged|Who did what, and when","Tamper evident|Records that can't be edited","Export to SIEM|Stream logs to your tools"],Encryption:["TLS 1.3 in transit|Modern protection on the wire","AES-256 at rest|Every byte encrypted","Customer-managed keys|You hold the keys"],Compliance:["SOC 2 Type II|Audited every year","GDPR ready|Data processing agreements included","Data residency|Choose where data lives"],
-Members:["Easy invites|Add a team in one click","Groups|Organize people by function","Profiles|Know who does what"],Collaboration:["Live cursors|See teammates as they type","Presence|Know who's here right now","Version history|Roll back any change"],Comments:["Inline threads|Discuss the exact line","Mentions|Pull the right person in","Resolve and archive|Keep threads tidy"],Notifications:["Smart digests|Batched, never noisy","Per-channel rules|Email, push or Slack","Quiet hours|Respect time off"],Calendar:["All deadlines|One grid for the team","Two-way sync|Google and Outlook calendars","Drag to reschedule|Move work in one motion"],
+Members:["Easy invites|Add a team in one click","Groups|Organize people by function","Profiles|Know who does what"],Collaboration:["Live cursors|See teammates as they type","Presence|Know who's here right now","Version history|Roll back any change"],Comments:["Inline threads|Discuss the exact line","Mentions|Pull in the right person","Resolve and archive|Keep threads tidy"],Notifications:["Smart digests|Batched, never noisy","Per-channel rules|Email, push or Slack","Quiet hours|Respect time off"],Calendar:["All deadlines|One grid for the team","Two-way sync|Google and Outlook calendars","Drag to reschedule|Move work in one motion"],
 Docs:["Searchable|Find any answer fast","Code samples|Copy, paste, ship","Always current|Updated with each release"],Blog:["Practical essays|Ideas you can use Monday","Product updates|What shipped and why","Team stories|How others work"],Customers:["Real numbers|Results from live teams","Deep dives|Full stories, start to finish","Any industry|From startups to enterprise"],Academy:["Short lessons|Learn in ten minutes","Hands-on labs|Practice in a safe sandbox","Certificates|Show off your skills"],Community:["Ask anything|Get answers from experts","Show and tell|Share what you've built","Events|Meetups and live Q&As"],
 Pricing:["Free forever|Start without a card","Pay as you grow|Upgrade only when needed","Cancel anytime|No lock-in, no fees"],About:["Our mission|Make teamwork feel calm","Remote first|People across 20 countries","Independent|Profitable and customer funded"],Support:["Human answers|Replies within hours","Guided setup|We help you get started","Priority lanes|Faster help on paid plans"],Status:["Live uptime|Updated every minute","Incident history|Full transparency, always","Subscribe|Get alerts by email or SMS"],Contact:["Sales|Talk to a real person","Press|Media kits and interviews","Partners|Build something together"]};
 const GS=[[["12000","+","teams"],["99.99","%","uptime"],["40","+","sections"],["5"," min","to set up"]],[["1000","+","metrics"],["2.4"," s","average query"],["98","%","forecast accuracy"],["50","M","events a day"]],[["500","K","runs a day"],["120","+","templates"],["0","","lines of code"],["99.9","%","delivery"]],[["300","+","integrations"],["3","","SDK languages"],["40"," ms","median latency"],["99.99","%","API uptime"]],[["256","-bit","encryption"],["2","","audit reports"],["0","","breaches"],["24","/7","monitoring"]],[["12000","+","teams"],["20","+","time zones"],["1.2","M","comments a week"],["4.9","","average rating"]],[["500","+","articles"],["60","+","courses"],["30","K","community members"],["4.9","","docs rating"]],[["45","","people"],["20","+","countries"],["4.9","","rating"],["24","/7","support"]]];
@@ -855,7 +845,6 @@ $("#reset").onclick=()=>{S={...D};apply()};
 $("#bbtn").onclick=()=>$("#nav").classList.toggle("open");
 apply();route();
 
-
 $("#foot").innerHTML=`<div class="fg"><div><a class="logo" href="index.html">${LOGO}</a><p style="color:var(--mut);margin-top:14px;max-width:260px">One calm workspace for the whole team.</p></div>${[0,2,3,4].map(gi=>`<div><h5>${G[gi][0]}</h5>${P.filter(p=>p.gi===gi).map(p=>`<a href="${p.f}">${p.n}</a>`).join("")}</div>`).join("")}</div><div class="fb"><span>© 2026 Northbeam</span><span><a href="privacy.html" style="color:inherit;text-decoration:none;margin-right:16px">Privacy Policy</a><a href="terms.html" style="color:inherit;text-decoration:none;margin-right:16px">Terms of Use</a>Crafted with care</span></div>`;
 const BAR=$("#bar"),CUR=$("#cur"),lerp=(a,b,t)=>a+(b-a)*t;let sy=0;
 function splitW(el){let i=0;(function w(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const o=document.createElement("span");o.className="wd";const s=document.createElement("span");s.textContent=t;s.style.setProperty("--i",i++);o.append(s);f.append(o)});c.replaceWith(f)}else w(c)})})(el)}
@@ -911,17 +900,65 @@ CO.addEventListener("click",e=>{if(e.target===CO||e.target.id==="cx"||e.target.i
 document.addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(b){e.preventDefault();openCO(b.dataset.plan)}});
 addEventListener("keydown",e=>e.key==="Escape"&&closeCO());
 
-
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const t=b.closest(".tbs");t.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));t.querySelectorAll(".tbp").forEach(x=>x.classList.toggle("on",x.dataset.p===b.dataset.tab))});
-let USER=null;try{USER=JSON.parse(localStorage.getItem("nbu")||"null")}catch(e){}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function renderAuth(){const a=$("#au");if(!a)return;
- a.innerHTML=USER?`<div class="meb"><button class="ico me" id="me"><span class="av2">${esc((USER.name||"U")[0].toUpperCase())}</span><span>${esc((USER.name||"").split(" ")[0])}</span></button><div class="um" id="um"><small>Signed in as</small><b>${esc(USER.email)}</b><button class="btn ghost" id="so">Sign out</button></div></div>`:`<a class="ico lgi" href="auth.html#login">Log in</a><a class="btn sgn" href="auth.html#signup">Sign up</a>`}
+
+const AUTH_KEYS=["nb_user","nbu"];
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const safePic=u=>typeof u==="string"&&/^https?:\/\//.test(u)?u:"";
+function readSavedUser(){
+  for(const k of AUTH_KEYS){
+    try{
+      const raw=localStorage.getItem(k);
+      if(!raw)continue;
+      const u=JSON.parse(raw);
+      if(u&&(u.email||u.name))return u;
+    }catch(_){}
+  }
+  return null;
+}
+function writeSavedUser(u){
+  for(const k of AUTH_KEYS){
+    try{
+      if(u)localStorage.setItem(k,JSON.stringify(u));
+      else localStorage.removeItem(k);
+    }catch(_){}
+  }
+}
+let USER=readSavedUser();
+function renderAuth(){
+  const a=$("#au");if(!a)return;
+  if(USER){
+    const pic=safePic(USER.picture);
+    const av=pic
+      ?`<img class="av2" src="${esc(pic)}" alt="Avatar" referrerpolicy="no-referrer">`
+      :`<span class="av2">${esc((USER.name||USER.email||"U")[0].toUpperCase())}</span>`;
+    a.innerHTML=`<div class="meb"><button class="ico me" id="me">${av}<span>${esc((USER.name||USER.email||"User").split(" ")[0])}</span></button><div class="um" id="um"><small>Signed in as</small><b>${esc(USER.email||USER.name||"")}</b><button class="btn ghost" id="so">Sign out</button></div></div>`;
+  }else{
+    a.innerHTML=`<a class="ico lgi" href="auth.html#login">Log in</a><a class="btn sgn" href="auth.html#signup">Sign up</a>`;
+  }
+}
+function parseJwt(token){
+  const base64=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+  const json=decodeURIComponent(atob(base64).split("").map(c=>"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)).join(""));
+  return JSON.parse(json);
+}
+window.handleCredentialResponse=function(response){
+  if(!response||!response.credential)return;
+  const p=parseJwt(response.credential);
+  USER={name:p.name||p.email||"User",email:p.email||"",picture:safePic(p.picture)};
+  writeSavedUser(USER);
+  renderAuth();
+};
 document.addEventListener("click",e=>{
- if(e.target.id==="so"){USER=null;try{localStorage.removeItem("nbu")}catch(x){}renderAuth();return}
- if(e.target.closest("#me")){$("#um").classList.toggle("open");return}
- if(!e.target.closest(".meb")){const m=$("#um");m&&m.classList.remove("open")}});
+  if(e.target.id==="so"){USER=null;writeSavedUser(null);renderAuth();return}
+  if(e.target.closest("#me")){$("#um")?.classList.toggle("open");return}
+  if(!e.target.closest(".meb")){$("#um")?.classList.remove("open")}
+});
+window.addEventListener("storage",e=>{
+  if(e.key==="nb_user"||e.key==="nbu"){USER=readSavedUser();renderAuth()}
+});
 renderAuth();
+
 let BILL="m";
 function setBill(m){BILL=m;
  $$("#bill").forEach(b=>{b.dataset.b=m;b.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.bill===m))});
@@ -946,57 +983,6 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-lang]");
  let ended=false;const end=()=>{if(ended)return;ended=true;L.classList.add("done");setTimeout(()=>{document.documentElement.classList.add("ready");startRv()},400);setTimeout(()=>L.remove(),1400)};
  const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;num.textContent=Math.round(e*100);L.style.setProperty("--p",e);k<1?requestAnimationFrame(f):end()};
  requestAnimationFrame(f);setTimeout(end,dur+1500)})();
-
-</script>
-
-<script>
-  function parseJwt(token) {
-    const base64Url = token.split('.')[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    const jsonPayload = decodeURIComponent(
-      atob(base64)
-        .split('')
-        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join('')
-    );
-    return JSON.parse(jsonPayload);
-  }
-
-  function handleCredentialResponse(response) {
-    const user = parseJwt(response.credential);
-    console.log('Пользователь вошёл:', user);
-
-    // Сохраняем в localStorage, чтобы не слетало при обновлении страницы
-    localStorage.setItem('nb_user', JSON.stringify(user));
-
-    document.getElementById('user-info').innerHTML = `
-      <img src="${user.picture}" alt="Avatar" style="width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:10px;">
-      <span><strong>${user.name}</strong> (${user.email})</span>
-    `;
-  }
-</script>
-
-
-function handleCredentialResponse(response) {
-    const user = parseJwt(response.credential);
-    console.log('Пользователь вошёл:', user);
-
-    localStorage.setItem('nb_user', JSON.stringify(user));
-
-    document.getElementById('user-info').innerHTML = `
-      <img src="${user.picture}" alt="Avatar" style="width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:10px;">
-      <span><strong>${user.name}</strong> (${user.email})</span>
-    `;
-  }
-
-  const savedUser = localStorage.getItem('nb_user');
-  if (savedUser) {
-    const user = JSON.parse(savedUser);
-    document.getElementById('user-info').innerHTML = `
-      <img src="${user.picture}" alt="Avatar" style="width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:10px;">
-      <span><strong>${user.name}</strong> (${user.email})</span>
-    `;
-  }
 </script>
 </body>
 </html>
